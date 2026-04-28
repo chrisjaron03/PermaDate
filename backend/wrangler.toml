@@ -1,0 +1,26 @@
+name = "spark-backend"
+main = "src/index.ts"
+compatibility_date = "2023-10-30"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "spark-db"
+database_id = "mock-id-for-now"
+
+[[r2_buckets]]
+binding = "BUCKET"
+bucket_name = "spark-media"
+
+[[kv_namespaces]]
+binding = "KV"
+id = "mock-kv-id"
+
+[durable_objects]
+bindings = [
+  { name = "MATCH_ROOM", class_name = "MatchRoom" },
+  { name = "FEED_CACHE", class_name = "FeedCache" }
+]
+
+[[migrations]]
+tag = "v1"
+new_classes = ["MatchRoom", "FeedCache"]
